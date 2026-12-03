@@ -1,0 +1,2 @@
+docker run -d --network roboshop --name redis redis:7
+#directly from docker hub
