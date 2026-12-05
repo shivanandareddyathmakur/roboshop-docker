@@ -1,12 +1,12 @@
 #FROM node:20
-FROM node:20.20.2-alpine3.21 AS build
+FROM node:20.19.5-alpine3.21 AS build
 WORKDIR /opt/server
 COPY package.json .
 COPY *.js .
 RUN npm install
 
 #container
-FROM node:20.20.2-alpine3.21
+FROM node:20.19.5-alpine3.21
 #create a user and group
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 WORKDIR /opt/server
@@ -21,5 +21,6 @@ RUN chown -R roboshop:roboshop /opt/server
 USER roboshop
 CMD ["server.js"]
 ENTRYPOINT ["node"]
+
 
 
