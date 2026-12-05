@@ -8,9 +8,9 @@ RUN npm install
 #container
 FROM node:20.19.5-alpine3.21
 #create a user and group
+WORKDIR /opt/server
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /opt/server
-WORKDIR /opt/server
 EXPOSE 8080
 LABEL com.projects="roboshop"\
       component="catalogue"\
